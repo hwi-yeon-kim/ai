@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ko" data-theme="light" style="color-scheme:light"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="robots" content="noindex"><title>김휘연 Product Designer 포트폴리오</title>
+<link rel="stylesheet" href="a.css"><link rel="stylesheet" href="b.css">
+<style>
+/* 웹(b/)의 CSS를 그대로 쓰고, 슬라이드 프레임만 추가한다. 1280x720 논리 화면을 zoom 1.5로 1920x1080에 맞춘다. */
+body.b{padding:0;background:#d9dde8}
+.deck{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+.slide{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);flex:none}
+.si{zoom:1.5;width:1280px;height:720px;padding:0 56px 28px;display:flex;flex-direction:column;box-sizing:border-box}
+.sbar{display:flex;align-items:center;gap:18px;min-height:56px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700;flex:none}
+.sbar .name{font-weight:800;font-size:17px;letter-spacing:-.02em}.sbar .pg{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}.sbar .sub{color:var(--sub);font-weight:600}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:24px}
+.body>h2{font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:0 0 6px}
+.body>.lead{margin:0 0 20px;font-size:18px}
+/* 1 hero */
+.s1 .body{flex-direction:row;gap:36px;align-items:stretch}
+.s1 .l{flex:none;width:370px;display:flex;flex-direction:column}
+.s1 h1{font-size:40px;line-height:1.22;margin:10px 0 12px;letter-spacing:-.03em}
+.s1 .three{display:grid;gap:0;margin-top:auto}
+.s1 .three div{border-top:1px solid var(--line);padding:9px 0}.s1 .three dt{font-weight:800;font-size:14px}.s1 .three dd{margin:2px 0 0;font-size:15px;line-height:1.5}
+.s1 .r{flex:1;min-width:0;background:var(--media);border-radius:24px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.s1 .r img{width:100%;height:100%;object-fit:contain;display:block}
+/* 2 */
+.s2 .asis{margin:0 0 16px}.s2 .asc{padding:28px 28px 30px}.s2 .asc h3{font-size:24px;margin-bottom:10px}.s2 .asc p{font-size:18px;line-height:1.6;margin:0}
+.s2 .to{padding:32px 36px;flex:1;display:flex;flex-direction:column;justify-content:center}.s2 .to h3{font-size:28px;margin-bottom:16px}.s2 .to .list li{font-size:20px;line-height:1.5;margin-bottom:10px}
+/* 3 */
+.s3 .asis{flex:1;min-height:0;margin:0}.s3 .asc{display:flex;flex-direction:column;min-height:0;padding:20px 22px}.s3 .asc h3{font-size:22px;margin-bottom:8px}
+.s3 .list li{font-size:15.5px;line-height:1.45;margin-bottom:5px}
+.s3 .asc .fig{flex:1;min-height:0;margin-top:10px;border-radius:14px;overflow:hidden;background:var(--media)}.s3 .asc .fig img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.s3 .asc figcaption{font-size:13px;margin-top:6px;font-weight:600}
+/* 4 */
+.s4 .two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:20px;flex:1;min-height:0}.s4 .dc{min-height:0;overflow:hidden}
+.s4 .dc{background:var(--panel);border-radius:24px;padding:30px 32px;display:flex;flex-direction:column}
+.s4 .dc h3{font-size:26px;line-height:1.3;letter-spacing:-.03em;margin:0 0 14px}
+.s4 .dc .fig{flex:1;min-height:0;margin:6px 0 0;border-radius:16px;overflow:hidden;background:var(--media);display:flex;align-items:center;justify-content:center}.s4 .dc .fig img{width:100%;height:100%;object-fit:contain;display:block}.s4 .dc .fig.c img{object-fit:contain;object-position:center}
+.s4 .dc dt{font:800 14px/1.8 var(--sans);color:var(--sub)}.s4 .dc dt.chosen{color:var(--accent)}.s4 .dc dd{margin:0 0 10px;font-size:17.5px;line-height:1.5}.s4 .dc{padding:26px 30px}
+.s4 .q{margin-top:16px;padding:20px 28px;font-size:22px;line-height:1.4;font-weight:800;letter-spacing:-.02em;border-radius:20px;flex:none}
+/* 5 */
+.s5 .two{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:minmax(0,1fr);gap:20px;flex:1;min-height:0}
+.s5 .prop{border-radius:24px;padding:34px 34px;display:flex;flex-direction:column;justify-content:center}.s5 .prop h3{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:0 0 14px}.s5 .prop p{font-size:19px;line-height:1.6;margin:0}
+.s5 .case{background:var(--panel);border-radius:24px;padding:28px 30px;display:flex;flex-direction:column;min-height:0}
+.s5 .case h3{font-size:24px;line-height:1.3;margin:0 0 4px}.s5 .case .meta{font-size:14px}
+.s5 .thumbs{flex:1;min-height:0;display:flex;gap:14px;margin-top:14px;justify-content:center}.s5 .thumbs img{height:100%;width:auto;border-radius:14px;border:1px solid var(--line);object-fit:cover;object-position:top}
+
+mark{background:var(--lens);color:var(--onlens);border-radius:.12em;padding:0 .06em}
+.cover .body{justify-content:center;padding-top:0}
+.cover h1{font-size:64px;line-height:1.15;letter-spacing:-.04em;margin:0 0 20px;max-width:15em}
+.cover .lead{font-size:21px;max-width:34em;margin:0 0 34px}
+.cover .asc h3{font-size:30px;margin:0 0 8px}.cover .asc p{font-size:17px;line-height:1.55;margin:0 0 12px}.cover .asc .meta{font-size:14px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.ov .asc{padding:24px 22px;display:flex;flex-direction:column}.ov .asc h3{font-size:25px;margin:6px 0 10px}.ov .asc p{font-size:16px;line-height:1.55;margin:0 0 10px}.ov .asc .meta{font-size:13px}.ov .asc .k{border-top:1px solid currentColor;padding-top:10px;font-size:14px;line-height:1.5;opacity:.85}
+.ov .asis{flex:1;margin:0}
+.cards .asis{margin:0 0 16px;flex:1;min-height:0}.cards .asc{display:flex;flex-direction:column;justify-content:center}.cards .asc{padding:26px 28px}.cards .asc h3{font-size:30px;margin:0 0 12px}.cards .asc p{font-size:21px;line-height:1.6;margin:0}
+.big{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:0 0 8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:4px 12px;align-items:center;margin:20px 0 0;font-size:18px}
+.bar i{grid-column:1/-1;height:16px;border-radius:99px;background:var(--line);overflow:hidden;display:block}.bar i b{display:block;height:100%;background:var(--accent)}
+.bar span{font-weight:700}.bar em{font-style:normal;font-weight:800;text-align:right;font-size:26px}
+.fig{margin:0;background:var(--media);border-radius:18px;overflow:hidden;position:relative}
+.fig img{display:block;width:100%}
+.win{overflow:hidden;position:relative;background:#fff;border-radius:16px;border:1px solid var(--line)}
+.win img{display:block;width:100%;position:absolute;left:0}
+.cap{font-size:14px;font-weight:700;margin-top:8px;color:var(--sub)}
+.badge2{display:inline-block;background:var(--lens);color:var(--onlens);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+.g2 .col{display:flex;flex-direction:column;min-height:0}.g2 .col .win{flex:1;min-height:0}
+.rv .body>h2{font-size:32px}
+.sp{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;flex:1;min-height:0}
+.sp .l{display:flex;flex-direction:column;min-height:0}
+.sp .l ul{margin:14px 0 0;padding:0;list-style:none}.sp .l li{border-top:1px solid var(--line);padding:12px 0;font-size:17px;line-height:1.55}
+.sp .win{height:100%}
+.stack{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0;height:100%}
+.stack .fig{display:flex;align-items:center;justify-content:center;min-height:0}.stack .fig img{width:100%;height:100%;object-fit:contain}
+.stack .lab{position:absolute;left:12px;top:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;border-radius:99px;padding:2px 12px}
+.facts{display:grid;gap:0}.facts div{border-top:1px solid var(--line);padding:11px 0}.facts dt{font-weight:800;font-size:14px}.facts dd{margin:2px 0 0;font-size:16px;line-height:1.5}
+.s14 .r img{width:100%;height:auto}
+.close .body{justify-content:center}.close h1{font-size:50px;line-height:1.2;letter-spacing:-.04em;margin:0 0 28px;max-width:16em}
+.close .rows .asc{padding:18px 24px;display:flex;justify-content:space-between;gap:20px;align-items:baseline}.close .rows .asc b{font-size:20px}.close .rows .asc span{font-size:17px;opacity:.85}.close .rows{display:grid;gap:10px}
+
+/* hierarchy */
+.si h1,.si h2{color:var(--ink);font-weight:800;letter-spacing:-.045em}
+.si h2{font-size:48px!important;line-height:1.18;margin-top:0}
+.si h1{font-size:52px;line-height:1.18}
+.si h1::before,.si h2::before{content:"";display:block;width:64px;height:8px;background:var(--accent);margin:0 0 16px;border-radius:2px}
+.cover h1::before{width:96px;height:10px;margin-bottom:26px}
+.si .lead{color:var(--sub);font-size:22px;font-weight:400;line-height:1.5}
+.si .meta{color:var(--accent);font-weight:800;font-size:16px;letter-spacing:.02em}
+.asc.to .meta,.asc.to h3~p{color:inherit}
+.asc:not(.to) p,.asc:not(.to) li{color:var(--sub)}
+.asc:not(.to) h3,.asc:not(.to) b{color:var(--ink)}
+.asc h3{font-weight:800;letter-spacing:-.03em}
+.asc.to h3{color:#fff}
+.asis.three .asc,.cards .asc{border-width:2px}
+dl.three dt{color:var(--accent);font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+dl.three dd{color:var(--ink);font-size:20px;font-weight:600;line-height:1.5}
+dl.three>div{border-top:3px solid var(--ink)!important;padding-top:12px}
+.dc h3{font-size:30px;font-weight:800}
+.dc dt{color:var(--sub);font-size:14px;font-weight:800;letter-spacing:.06em}
+.dc dt.chosen{color:var(--accent)}
+.dc dd{color:var(--ink);font-size:20px}
+.cap,figcaption{color:var(--sub);font-weight:600;font-size:15px}
+.badge2{font-size:14px;letter-spacing:.04em}
+.sp .l li,.facts dd{color:var(--ink);font-weight:500}
+.facts dt{color:var(--accent);letter-spacing:.06em;font-size:14px}
+.facts>div{border-top:3px solid var(--ink)!important}
+.sp .l li{border-top:1px solid var(--line)}
+.sbar .name{font-weight:800}.sbar .sub{color:var(--sub)}
+.sbar{border-bottom:2px solid var(--ink)!important}
+.ov .asc .k{color:var(--sub);font-weight:600;border-top:2px solid var(--ink)}
+.ov .asc.to .k{color:#fff;border-color:#fff}
+.big{color:var(--accent)}.asc.to .big{color:var(--lens)}
+.close .rows .asc span{color:var(--accent);font-weight:800;opacity:1}.close .rows .asc.to span{color:var(--lens)}
+
+/* 나열 항목은 박스 대신 윗선. 검정 면은 결론에만 */
+.cover .asc,.ov .asc,.close .rows .asc{border:0!important;border-top:4px solid var(--ink)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:18px!important;color:var(--ink)!important}
+.cover .asc.to,.ov .asc.to,.close .rows .asc.to{border-top-color:var(--accent)!important}
+.cover .asc.to h3,.ov .asc.to h3,.close .rows .asc.to b{color:var(--accent)!important}
+.cover .asc.to p,.ov .asc.to p,.ov .asc.to .k,.close .rows .asc.to span{color:var(--sub)!important}
+.cover .asc.to .meta,.ov .asc.to .meta{color:var(--accent)!important}
+.ov .asc.to .big{color:var(--accent)!important}
+.ov .asc.to .k{border-color:var(--ink)!important}
+.close .rows{gap:0!important}.close .rows .asc{border-top-width:2px!important;padding-top:20px!important;padding-bottom:20px!important}
+.close .rows .asc.to{border-top-width:4px!important}
+.cover .asis.three,.ov .asis.four{gap:32px!important}
+
+/* ===== 텍스트 스타일 토큰. 값은 1920x1080 화면 px로 적고, 슬라이드가 zoom 1.5라 --u로 환산한다. 여기만 고치면 전 슬라이드가 바뀐다 ===== */
+:root{--u:.666667px;
+--fs-display:calc(56*var(--u));--fs-title:calc(40*var(--u));--fs-head:calc(26*var(--u));--fs-lead:calc(22*var(--u));--fs-body:calc(17*var(--u));--fs-label:calc(14*var(--u));
+--fw-display:800;--fw-title:800;--fw-head:800;--fw-lead:400;--fw-body:500;--fw-label:700;
+--lh-display:1.15;--lh-title:1.22;--lh-head:1.3;--lh-lead:1.5;--lh-body:1.6;--lh-label:1.4;
+--ls-display:-.04em;--ls-title:-.04em;--ls-head:-.03em;--ls-lead:-.01em;--ls-body:0;--ls-label:.02em;
+}
+/* Title: 슬라이드 제목 */
+.slide .si h1,.slide .si h2,.slide.rv .body>h2,.slide.close h1{font-size:var(--fs-title)!important;font-weight:var(--fw-title)!important;line-height:var(--lh-title)!important;letter-spacing:var(--ls-title)!important;color:var(--ink)}
+/* Display: 표지 제목 */
+.slide.cover .si h1{font-size:var(--fs-display)!important;font-weight:var(--fw-display)!important;line-height:var(--lh-display)!important;letter-spacing:var(--ls-display)!important}
+/* Heading: 카드 제목, 결론 문장 */
+.slide .asc h3,.slide .dc h3,.slide.cover .asc h3,.slide.ov .asc h3,.slide.cards .asc h3,.slide.close .rows .asc b,.slide.s4 .q,.slide .asc.q{font-size:var(--fs-head)!important;font-weight:var(--fw-head)!important;line-height:var(--lh-head)!important;letter-spacing:var(--ls-head)!important}
+.slide .asc:not(.to) h3,.slide .dc h3{color:var(--ink)}
+/* Body-L: 리드 */
+.slide .si .lead{font-size:var(--fs-lead)!important;font-weight:var(--fw-lead)!important;line-height:var(--lh-lead)!important;letter-spacing:var(--ls-lead)!important;color:var(--sub)}
+/* Body: 본문, 목록, 정의 설명 */
+.slide .asc p:not(.meta):not(.big),.slide .asc li,.slide .list li,.slide .dc dd,.slide dl.three dd,.slide .facts dd,.slide .sp .l li,.slide.ov .asc .k,.slide .bar span,.slide.cover .asc p:not(.meta){font-size:var(--fs-body)!important;font-weight:var(--fw-body)!important;line-height:var(--lh-body)!important;letter-spacing:var(--ls-body)!important}
+.slide .asc:not(.to) p:not(.meta):not(.big),.slide .asc:not(.to) li,.slide.ov .asc .k{color:var(--ink)}
+.slide.cards .asc p,.slide .asc.to p{opacity:1!important}
+/* Stat: 단독 수치 한 가지 스타일(문장 속 수치는 키우지 않는다) */
+.slide .big,.slide .bar em{font-size:var(--fs-title)!important;font-weight:800!important;line-height:1!important;letter-spacing:-.03em!important;font-variant-numeric:tabular-nums;color:var(--accent)!important;margin-bottom:12px}
+.slide .asc.to .big{color:var(--lens)!important}
+.slide.ov .asc.to .big{color:var(--accent)!important}
+.bar{grid-template-columns:minmax(0,1fr) 110px!important;gap:8px 12px!important}
+.bar i{height:16px}
+.slide.ov .asc .k{min-height:calc(2*var(--fs-body)*var(--lh-body))!important;box-sizing:content-box}
+/* Label: 눈썹, 항목 이름, 캡션, 배지 */
+.slide .meta,.slide dt,.slide .facts dt,.slide .cap,.slide figcaption,.slide .badge2,.slide .stack .lab,.slide.close .rows .asc span{font-size:var(--fs-label)!important;font-weight:var(--fw-label)!important;line-height:var(--lh-label)!important;letter-spacing:var(--ls-label)!important}
+.slide .cap,.slide figcaption{color:var(--sub)}
+.slide .meta,.slide dt{color:var(--accent)}
+.slide.cover .asc.to .meta,.slide.ov .asc.to .meta{color:var(--accent)!important}
+.slide .badge2{color:var(--onlens)}.slide .stack .lab{color:var(--bg)}
+.slide .asc.to dt,.slide .asc.to .meta{color:var(--lens)}
+
+/* ===== 이미지 영역 토큰 ===== */
+:root{--r-frame:8px;--r-img:4px;--r-card:12px;--pad-img:24px;--pad-img-sm:20px;--gap-cap:12px;--gap-area:24px;--gap-card-img:20px;--frame-bg:#f5f6f8}
+.slide.s1 .r,.slide .fig,.slide .win{background:var(--frame-bg)!important;border:1px solid var(--line)!important;border-radius:var(--r-frame)!important;box-shadow:none!important;box-sizing:border-box;padding:var(--pad-img);overflow:hidden}
+.slide .fig img,.slide.s1 .r img{border-radius:var(--r-img);border:0;box-shadow:none}
+.slide.s1 .r{display:flex;align-items:center;justify-content:center;min-height:0}
+.slide.s1 .r img{width:100%;height:100%;object-fit:contain}
+.slide.s14 .r{background:#fff!important}
+.slide.s1 .r:not(:has(.stack)){align-self:center;flex:1}
+.slide.s1 .r:not(:has(.stack)) img{width:100%;height:auto;max-height:100%}
+.slide .badge2{align-self:flex-start;display:inline-block}
+.sp{grid-template-columns:340px minmax(0,1fr)!important}
+.slide .r:has(.stack){background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+.slide .stack{gap:var(--gap-area)}
+.slide .stack .fig{position:relative;padding:var(--pad-img)}
+.slide .stack .lab{left:12px;top:12px}
+.slide .stack .fig img{width:100%;height:100%;object-fit:contain}
+.slide:not(.cover):not(.ov):not(.close) .asc,.slide .dc,.slide.s4 .q{border-radius:var(--r-card)!important}
+/* 카드 안 이미지 */
+.slide .asc .fig,.slide .dc .fig{padding:var(--pad-img-sm);margin:var(--gap-card-img) 0 0;display:flex;align-items:center;justify-content:center;flex:1;min-height:0}
+.slide .asc .fig img,.slide .dc .fig img{width:100%;height:100%;object-fit:contain}
+.slide.s3 .asis{gap:var(--gap-area)}.slide.s4 .two{gap:var(--gap-area)}
+.slide .asc figcaption,.slide .dc figcaption{margin-top:var(--gap-cap)}
+/* Figma 캡처 */
+.slide .g2{gap:var(--gap-area)}.slide .sp{gap:36px}
+.slide .win.cw{display:flex;align-items:center;justify-content:center;container-type:size}
+.slide .win.cw .in{position:relative;overflow:hidden;border-radius:var(--r-img);width:min(100cqw,calc(100cqh*var(--ar)));aspect-ratio:var(--ar);flex:none}
+.slide .win img{display:block}
+.pv{display:flex;flex-direction:column;min-height:0}.pv .win,.pv .fig{flex:1;min-height:0}
+.slide .cap{margin:var(--gap-cap) 0 0}
+.slide .pv .fig{display:flex;align-items:center;justify-content:center}
+.slide .pv .fig img{width:100%;height:100%;object-fit:contain}
+
+/* 선 정비: 굵은 선 제거, 헤어라인 중심 */
+.slide .sbar{border-bottom:1px solid var(--ink)!important}
+.slide .si h1::before,.slide .si h2::before{height:4px!important;width:40px!important;margin-bottom:14px!important;border-radius:0!important}
+.slide.cover .si h1::before{width:56px!important;height:5px!important;margin-bottom:22px!important}
+.slide dl.three>div,.slide .facts>div{border-top:1px solid var(--ink)!important}
+.slide.cover .asc,.slide.ov .asc,.slide.close .rows .asc{border-top-width:1px!important}
+.slide.cover .asc.to,.slide.ov .asc.to,.slide.close .rows .asc.to{border-top-width:2px!important}
+.slide.close .rows .asc{border-top-width:1px!important}
+.slide.ov .asc .k{border-top:1px solid var(--line)!important}
+.slide:not(.cover):not(.ov):not(.close) .asc:not(.to),.slide .dc{border:1px solid var(--line)!important}
+.slide:not(.cover):not(.ov):not(.close) .asis.three .asc:not(.to){border:1px solid var(--line)!important}
+.slide .src{margin:auto 0 0!important;padding-top:10px;border-top:1px solid var(--line);color:var(--sub);font-size:var(--fs-label)!important;font-weight:500!important;line-height:1.5!important}
+.slide.top .asc{justify-content:flex-start!important}.slide.top .asis{flex:none!important;margin-bottom:24px!important}.slide.top .asc .meta{margin:0 0 6px}.slide.cards .asc .src{margin-top:16px!important}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-area);flex:1;min-height:0;margin-top:4px}
+.cs{display:flex;flex-direction:column;min-height:0}
+.cs .fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:var(--pad-img-sm);border:1px solid var(--line);background:var(--frame-bg);border-radius:var(--r-frame);margin:0}
+.cs .fig img{width:100%;height:100%;object-fit:contain;border-radius:var(--r-img)}
+.cs h3{margin:16px 0 6px;font-size:var(--fs-head);font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
+.cs .meta{margin:16px 0 0}.cs h3{margin-top:4px}
+.cs .d{margin:0;color:var(--sub);font-size:var(--fs-body);line-height:1.55;font-weight:400}
+
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.28)}
+.tri b{display:block;color:var(--lens);font-size:var(--fs-label);font-weight:700;letter-spacing:.06em;margin-bottom:6px}
+.tri span{display:block;color:#fff;font-size:var(--fs-body);line-height:1.55;font-weight:400}
+.slide.top .asis{margin-bottom:24px!important}
+/* 이미지와 프레임 색이 비슷할 때 경계: 흰색 1px */
+.slide .stack .fig{background:#dde2ea!important}
+.slide .stack .fig img{outline:0!important;filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
+
+.slide .sbar{align-items:center!important}.slide .sbar .seclbl{margin-left:auto;margin-right:20px;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:0 12px;font-size:var(--fs-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:24px;height:26px;white-space:nowrap}
+.slide .sbar .pg{margin-left:0!important}
+
+.slide.cover .asc,.slide.ov .asc,.slide.close .rows .asc{border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;padding:18px 18px 0 0!important}
+.slide.cover .asc.to,.slide.ov .asc.to,.slide.close .rows .asc.to{border-top:2px solid var(--accent)!important}
+.slide.cover .asc p:not(.meta){color:var(--sub)!important}
+.slide.cover .asc .meta{color:var(--sub)!important}.slide.cover .asc.to .meta{color:var(--accent)!important}
+
+.slide.ov .th{flex:1;min-height:0;margin:6px 0 22px;border:1px solid var(--line);border-radius:var(--r-frame);background:var(--frame-bg);overflow:hidden;display:block}
+.slide.ov .asc>p:nth-of-type(2){min-height:calc(2*var(--fs-body)*var(--lh-body))}
+.slide.ov .th img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.ov .asc.to .th{border-color:var(--accent)}
+
+.slide .asc.idea{display:grid!important;grid-template-columns:380px minmax(0,1fr);gap:64px;align-items:center}
+.slide .idea .ie{order:-1;margin:0;display:flex;flex-direction:column;gap:12px}
+.slide .idea .ie img{width:100%;display:block;border-radius:var(--r-frame);border:1px solid rgba(255,255,255,.22)}
+.slide .idea .ie figcaption{color:#fff;font-size:var(--fs-label);font-weight:600}
+
+.slide.dv{background:var(--ink)!important}
+.slide.dv .si{position:relative}
+.slide:not(.cover):not(.close) .sbar .name{display:none}
+.slide:not(.cover):not(.close) .sbar .sub{color:var(--ink);font-weight:700}
+.slide.cover .sbar{display:none!important}
+body.b::after{display:none!important}
+.slide .asis.three{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.slide .asis.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.slide .asis:not(.three):not(.four){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.b{padding-bottom:0!important}
+@media print{.vw .slide:last-of-type{break-after:auto!important}html.vw,html.vw body{height:auto!important}}
+.slide .asc.bx{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;flex:1 1 0!important;min-height:0;padding:22px 28px!important}
+.slide .asc.bx h3{margin:0 0 4px!important}
+.bx .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:20px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25)}
+.bx .ex h4{margin:0 0 10px;font-size:18px;font-weight:800;color:var(--lens)}
+.bx .ex p{margin:0!important;font-size:16px!important;line-height:1.65!important;color:#fff!important}
+.slide .bx p.note{margin:12px 0 0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;font-size:12px!important;color:#fff!important;opacity:.7!important}
+.slide .bx p.refl{margin:auto 0 0!important;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font-size:12px;line-height:1.55;color:rgba(255,255,255,.75)}
+
+.slide .si{padding-bottom:46px!important}
+.slide:not(.cover) .si{padding-top:22px!important}
+.slide.ov .th{flex:none!important;height:280px!important}
+.slide.ov .asc .big{margin-top:34px!important}
+.slide .sbar{min-height:34px!important}
+.slide:not(.cover) .body{padding-top:12px!important}
+/* quiet header: no rule, no chip; project name in small grey + page number */
+.slide .sbar,.slide.dv .sbar{border-bottom:0!important}
+.slide .sbar .seclbl{display:none!important}
+.slide:not(.cover):not(.close) .sbar .sub{color:var(--sub)!important;font-weight:600!important;font-size:13px!important}
+.slide.ov .sbar .sub,.slide.close .sbar .sub{display:none!important}
+.slide .sbar .pg{margin-left:auto!important;font-size:13px!important;font-weight:600!important;color:var(--sub)!important}
+.slide.dv .sbar .pg{display:none!important}
+
+.slide.cover .si h1::before{display:none!important}
+.slide.cover .si h1.hero{font-size:59px!important}
+.slide.dv.pc .r img{object-fit:contain!important;object-position:center!important;padding:24px 0}
+.slide.dv .r.duo{overflow:visible}
+.slide.dv .r.duo figure{position:absolute;margin:0}
+.slide.dv .r.duo .d1{left:100px;top:100px}.slide.dv .r.duo .d2{left:350px;top:100px}
+.slide.dv .r.duo img{position:static!important;inset:auto!important;width:210px!important;height:auto!important;object-fit:contain!important;padding:0!important;display:block;border-radius:26px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.slide.dv .r.duo .dl{display:inline-block;margin:0 0 10px 4px;color:var(--lens);font-size:13px;font-weight:700;letter-spacing:.02em}
+.flow2{grid-template-rows:1fr 1fr}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;min-height:0}
+.row2 .fig{position:relative}.row2 .tx{display:flex;flex-direction:column;justify-content:center;min-height:0}
+.row2 .tx h3{margin:0 0 10px}.row2 .tx .list{margin:0}
+.slide.s14.pc .r img{padding:0 40px 0 0!important;box-sizing:border-box}
+.slide.dv .sbar{border-bottom:0!important}
+.slide.dv .sbar .name,.slide.dv .sbar .sub,.slide.dv .sbar .seclbl{display:none}
+.slide.dv .sbar .pg{margin-left:auto!important;color:rgba(255,255,255,.6)}
+.slide.dv h1{color:#fff!important}
+.slide.dv .lead{color:rgba(255,255,255,.72)!important}
+.slide.dv .meta{color:var(--lens)!important}
+.slide.dv .l{max-width:500px;flex:none}
+.slide.dv dl.three>div{border-top:1px solid rgba(255,255,255,.28)!important}
+.slide.dv dl.three dt{color:var(--lens)!important}
+.slide.dv dl.three dd{color:#fff!important}
+.slide.dv .r{position:absolute!important;right:0;top:64px;bottom:0;width:690px;flex:none;padding:0!important;border:0!important;background:transparent!important;border-radius:var(--r-frame) 0 0 0!important;overflow:hidden}
+.slide.dv .r{top:64px!important;bottom:auto!important;height:656px!important;min-height:656px!important}.slide.dv .r img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover!important;object-position:0% top!important;border-radius:var(--r-frame) 0 0 0}
+
+.tri3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-area);flex:1;min-height:0;margin-top:4px}
+.slide .tri3 .q2{margin:6px 0 10px;color:var(--accent);font-size:var(--fs-body);font-weight:600;line-height:1.5}
+.slide .tri3 .cs h3{margin:2px 0 0;font-size:var(--fs-head);font-weight:var(--fw-head);color:var(--ink)}
+.slide .tri3 .cs .meta{margin:16px 0 0;color:var(--sub)}
+
+.slide.cover .si h1.hero{line-height:1.25!important}
+.hero .l1{display:inline-block;white-space:nowrap;margin-bottom:.22em}
+.hero .selbox{display:inline-block;background:none!important;border-radius:0!important;box-shadow:none!important;border:2px solid var(--ink);padding:0 .12em;margin:0 .04em;line-height:1.15}
+.hero .cur{display:inline-block;width:.62em;height:.72em;margin-left:.12em;vertical-align:-.05em;color:var(--ink)}
+.hero .l2{display:inline-block;background:var(--lens);color:var(--onlens);border-radius:.3em;padding:.08em .4em .14em}
+
+.slide .tri3{align-content:center}
+.slide .tri3 .cs{flex:none}
+.slide .tri3 .cs .fig{flex:none;aspect-ratio:1.2;padding:0!important;overflow:hidden;background:#fff!important;border:1px solid var(--line)!important}
+.slide .tri3 .cs .fig img{width:100%;height:100%;object-fit:cover;border-radius:0}
+</style><style>
+.slide.ov .asc>p.desc{margin:0!important;min-height:0!important}
+.slide.ov .kpi{margin:14px 0}
+.slide.ov .kpi p{margin:0}
+.slide.ov .asc .kpi .big{margin:0!important}
+.slide.ov .th{height:330px!important}
+.slide.ov .kpi .meta{margin-top:6px}
+.slide .shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px;flex:1;min-height:0}
+.slide .shots figure{margin:0;display:flex;flex-direction:column;min-height:0;gap:8px}
+.slide .shots img{flex:1;min-height:0;width:100%;object-fit:contain}
+.slide .shots figcaption{text-align:center;color:var(--sub)}
+.slide .cols .shots figure{align-items:center}
+.slide .cols .shots img{object-position:center top;margin:0 auto}
+.slide .cols .shots:has(figure:only-child){justify-content:center;grid-auto-columns:max-content}
+.slide .cols .shots:has(figure:only-child) img{width:auto!important;max-width:100%}
+.slide .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0}
+.slide .ba figure{margin:0;display:flex;flex-direction:column;min-height:0;gap:6px}
+.slide .ba img{flex:1;min-height:0;width:100%;object-fit:contain}
+.slide .ba figcaption{text-align:center;color:var(--sub)}
+.slide .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1;min-height:0}
+.slide .cols>.asc{display:flex;flex-direction:column;min-height:0;gap:8px}
+.slide .cols .asc p,.slide .cols .asc h3{margin:0}
+.slide .cols+.asc.to,.slide .shots+.asc.to{margin-top:14px}
+.slide.fill .asis{flex:1 1 0!important;min-height:0;align-items:stretch}
+.slide.fill .asis>.asc{justify-content:flex-start}
+.slide.fill .asis+.asc.to{flex:none!important;margin-top:14px}
+</style><style>/* design.css */
+/* 디자인 다듬기: 여백, 정렬, 위계, 이미지 크기. 문구와 구성은 건드리지 않는다.
+   단위는 논리 px(1280x720). 화면(1920x1080) 값은 x1.5. */
+
+/* ── 1. 토큰: 제목 46 / 소제목 28 / 리드 24 / 본문 20 / 캡션 18, 18 미만 없음 (화면 px) ── */
+:root{
+  --fs-display:calc(56*var(--u));--fs-title:calc(46*var(--u));--fs-head:calc(28*var(--u));
+  --fs-lead:calc(24*var(--u));--fs-body:calc(20*var(--u));--fs-label:calc(18*var(--u));
+  --t2:#3f455a;--t3:#656c82;
+  --mx:64px;--mb:44px;--card-pad:28px;--gap:16px;
+}
+
+/* ── 2. 페이지 여백: 좌우 96, 하단 66 ── */
+html body .slide .si{padding-left:var(--mx)!important;padding-right:var(--mx)!important;padding-bottom:var(--mb)!important}
+html body .slide .sbar .pg,html body .slide:not(.cover):not(.close) .sbar .sub{font-size:var(--fs-label)!important;font-weight:600!important;color:var(--t3)!important;font-variant-numeric:normal}
+html body .slide.close .sbar .name{font-size:calc(20*var(--u));}
+html body .slide .big,html body .slide .bar em{font-variant-numeric:normal}
+
+/* ── 3. 위계: 1차(잉크) / 2차(본문) / 3차(캡션) ── */
+html body .slide .asc:not(.to) p:not(.meta):not(.big):not(.src):not(.q2),
+html body .slide .asc:not(.to) li{color:var(--t2)!important}
+html body .slide .cap,html body .slide figcaption{color:var(--t3)}
+html body .slide .src{color:var(--t3)!important}
+html body .slide.cards .asc .meta{color:var(--accent);margin:0}
+html body .slide .asc h3{margin:0 0 8px}
+html body .slide .asc p{margin:0}
+html body .slide .si .lead{text-wrap:pretty}
+html body .slide .asc p,html body .slide .asc li,html body .slide .sp li{word-break:keep-all;text-wrap:pretty}
+
+/* ── 4. 카드: 위 정렬, 안쪽 여백 28, 간격 16 ── */
+html body .slide.cards .asc:not(.to),html body .slide.s2 .asis .asc{justify-content:flex-start!important;padding:var(--card-pad)!important;border-width:1px!important}
+html body .slide .asis{gap:var(--gap)}
+html body .slide .cols>.asc{gap:8px}
+html body .slide .cols .asc>h3+p,html body .slide .cols .asc>p+p{margin:0}
+
+/* 결론 상자: 모든 장에서 같은 높이와 위치 */
+html body .slide.cards .asc.to:not(:has(.big)),html body .slide.cards .body>.asc.to{flex:none!important;padding:22px var(--card-pad)!important;margin:var(--gap) 0 0!important;min-height:100px;box-sizing:border-box;justify-content:center!important}
+html body .slide .body>.asc.to>h3{margin:0 0 6px}
+html body .slide .body>.asc.to>p{color:rgba(255,255,255,.78)!important}
+html body .slide.cards .body>.asis,html body .slide.cards .body>.cols{flex:1 1 0!important;min-height:0;margin:0!important}
+
+/* ── 5. s01 표지: 제목은 가운데, 세 기둥은 하단 여백선 ── */
+html body .slide.cover .si h1.hero{font-size:68px!important;margin:auto 0 24px}
+html body .slide.cover .body{justify-content:flex-start;padding-bottom:12px}
+html body .slide.cover .si .lead{margin:0;font-size:calc(26*var(--u))!important}
+html body .slide.cover .asis.three{margin:auto 0 0!important}
+html body .slide.cover .asc{padding:20px 0 0!important}
+html body .slide.cover .asc.to{padding-top:19px!important}
+html body .slide.cover .asc h3{font-size:calc(30*var(--u))!important;margin-bottom:10px}
+html body .slide.cover .asc p:not(.meta){font-size:var(--fs-body)!important;color:var(--t2)!important;text-wrap:balance!important}
+
+/* ── 6. s02 개요: 썸네일을 열 너비와 하단선에 맞춤 ── */
+html body .slide.ov .asis{flex:1 1 0!important;min-height:0}
+html body .slide.ov .asc{padding:18px 0 0!important;min-height:0}
+html body .slide.ov .asc.to{padding-top:17px!important}
+html body .slide.ov .asc .meta{margin:0}
+html body .slide.ov .asc .kpi .meta{margin-top:8px}
+html body .slide.ov .asc h3{margin:6px 0 6px}
+html body .slide.ov .asc>p.desc{color:var(--t2)!important;min-height:0!important}
+html body .slide.ov .kpi{margin:16px 0}
+html body .slide.ov .asc .kpi .big{font-size:calc(48*var(--u))!important}
+html body .slide.ov .kpi .meta{color:var(--t3)!important}
+html body .slide.ov .th{flex:1 1 0!important;height:auto!important;min-height:0;margin:0!important}
+
+/* ── 7. 프로젝트 도입 장(A, 어두운 판) ── */
+html body .slide.dv .si h1{font-size:calc(54*var(--u))!important;margin:0 0 16px}
+html body .slide.dv .l{width:400px}
+html body .slide.dv .l>.meta{margin:0 0 16px}
+html body .slide.dv dl.three{margin-bottom:0}
+html body .slide.dv dl.three>div{padding:14px 0 0}
+html body .slide.dv dl.three>div+div{margin-top:14px}
+html body .slide.dv dl.three dd{margin-top:4px;word-break:keep-all;text-wrap:pretty}
+html body .slide.dv .lead{word-break:keep-all;text-wrap:balance}
+/* 두 화면은 같은 높이, 세로 가운데, 오른쪽 여백 안 */
+html body .slide.dv .r.duo{top:0!important;height:720px!important;min-height:720px!important;right:var(--mx)!important;width:620px!important;display:flex!important;align-items:center;justify-content:center;gap:40px}
+html body .slide.dv .r.duo figure{position:static}
+html body .slide.dv .r.duo img{width:auto!important;height:500px!important}
+
+/* ── 8. s04 문제와 아이디어: 상자 안 열을 위 카드 열에 맞춤 ── */
+html body .slide.s2 .asis{margin:0!important;flex:none}
+html body .slide.s2 .asc.to.idea{margin:var(--gap) 0 0;padding:0 var(--card-pad)!important;grid-template-columns:345px minmax(0,1fr);gap:44px;align-items:start;align-content:center}
+html body .slide.s2 .idea h3{font-size:calc(30*var(--u))!important;margin:0 0 18px}
+html body .slide.s2 .idea .list li{font-size:calc(22*var(--u))!important;margin:0 0 12px 18px}
+html body .slide.s2 .idea .ie figcaption{color:rgba(255,255,255,.66)!important}
+
+/* ── 9. s05 세 기능: 위 정렬 ── */
+html body .slide .tri3{align-content:start;gap:var(--gap);margin-top:0}
+html body .slide .tri3 .cs .meta{color:var(--accent)!important;margin-top:20px}
+html body .slide .tri3 .cs h3{margin:2px 0 4px}
+html body .slide .tri3 .q2{margin:0 0 8px}
+html body .slide .tri3 .cs .d{color:var(--t2)}
+
+/* ── 10. 좌우 분할 장(s06, s09, s16, s18): 설명 열 300, 화면 확대 ── */
+html body .slide .sp{grid-template-columns:300px minmax(0,1fr)!important;gap:28px}
+html body .slide .sp .l ul{margin-top:24px}
+html body .slide .sp .l li{padding:16px 0;color:var(--t2)}
+html body .slide .sp .l li b{color:var(--ink)}
+html body .slide .sp .pv .fig{padding:12px}
+html body .slide .sp .pv .cap{text-align:left}
+
+/* ── 11. 화면 모음: 테두리가 이미지에 딱 붙도록 높이를 지정 ── */
+html body .slide .shots img,html body .slide .ba img{flex:none;width:auto;max-width:100%;object-fit:contain;margin:0 auto;border-radius:10px;box-sizing:content-box}
+html body .slide .shots figure,html body .slide .ba figure{align-items:center;gap:10px}
+
+/* s07 */
+html body .slide .cols .shots{display:flex;margin-top:12px;align-items:center;justify-content:center;gap:12px}
+html body .slide .cols .shots img[src^="cam/"]{height:330px}
+/* s08 */
+html body .slide .body>.shots{display:flex;justify-content:space-between;align-items:flex-start}
+html body .slide .body>.shots figure{flex:none}
+html body .slide .body>.shots img[src^="cam/"]{height:332px}
+/* s19 */
+html body .slide .body>.shots img[src^="mydata/now-"]{height:444px}
+
+/* s14, s15: 두 카드의 화면 높이를 같게 */
+html body .slide .ba{margin-top:20px;align-content:center;justify-content:center;column-gap:10px}
+html body .slide .ba img{border-radius:4px}
+html body .slide .ba img[src^="mydata/onboard"],html body .slide .ba img[src^="mydata/org"]{height:244px;border:0}
+html body .slide .cols:has(img[src="mydata/onboard-asis.png"]){grid-template-columns:1fr 1.04fr!important}
+html body .slide .cols:has(img[src="mydata/consent-asis.png"]){grid-template-columns:1.45fr 1fr!important}
+html body .slide .ba img[src^="mydata/consent"],html body .slide .ba img[src^="mydata/auth"]{height:300px;border:0}
+html body .slide .ba:has(img[src^="mydata/onboard"]){grid-template-columns:max-content max-content!important}
+html body .slide .ba:has(img[src^="mydata/org"]),html body .slide .ba:has(img[src^="mydata/consent"]){grid-template-columns:max-content max-content!important}
+html body .slide .ba:has(img[src^="mydata/auth"]){grid-template-columns:max-content max-content!important;column-gap:40px}
+/* s16: 기존과 지금 앱의 위선과 아래선을 맞춤 */
+html body .slide .pv .ba:has(img[src="mydata/optional-asis.png"]){grid-template-columns:max-content max-content!important;justify-content:space-between;align-content:start;margin-top:0;flex:none}
+html body .slide .ba img[src="mydata/optional-asis.png"],html body .slide .ba img[src="mydata/now-optional.png"]{height:526px;border:0}
+/* s17 */
+html body .slide .ba img[src^="work/bnk-"]{height:318px}
+/* s22 */
+html body .slide .ba img[src^="work/thyroscope-"]{height:284px;border-radius:8px}
+
+/* ── 12. s11, s13 글만 있는 열: 빈 상자 대신 윗선 ── */
+html body .slide.slide.slide.slide.fill .asis{gap:32px}
+html body .slide.slide.slide.slide.fill .asis.asis>.asc.asc:not(.to):not(.cover){border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;padding:24px 0 0!important}
+html body .slide.slide.slide.slide.fill .asis .asc h3{font-size:calc(32*var(--u))!important;margin:6px 0 20px}
+html body .slide.slide.slide.slide.fill .asis .asc .list li{font-size:calc(22*var(--u))!important;margin:0 0 12px 17px;padding-left:2px}
+/* s11 기관 수는 숫자로 읽히게 */
+html body .slide.slide.slide.slide.fill .asis.four .meta{font-size:calc(46*var(--u))!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.03em!important}
+
+/* ── 13. s12: 세 제목을 같은 선에, 인물 정보는 제목 아래 ── */
+html body .slide.cards:has(.bar):has(.list) .asis .asc h3{order:-2}
+html body .slide.cards:has(.bar):has(.list) .asis .asc .meta{order:-1;color:var(--t3);margin:0 0 20px}
+html body .slide.cards:has(.bar):has(.list) .asis .asc .list{margin:0}
+html body .slide.cards:has(.bar):has(.list) .asis .asc .list li{margin:0 0 12px 18px}
+html body .slide.cards:has(.bar):has(.list) .asc>h3+p{min-height:0}
+html body .slide .bar{margin-top:16px;row-gap:6px!important;align-items:end}
+html body .slide .bar i{height:12px}
+html body .slide.cards .asc .src{margin:auto 0 0!important;padding-top:10px}
+
+/* ── 14. s21: 수치, 질문, 화면 순서. 화면은 카드 가운데 ── */
+html body .slide .cols .asc>p.big{margin:6px 0 10px!important}
+html body .slide .cols:has(p.big) .asc>p.big+p{color:var(--ink)!important}
+html body .slide .cols:has(p.big) .shots{margin-top:16px;align-content:end}
+html body .slide .cols .shots img[src^="work/thyroscope-"]{height:240px}
+
+/* ── 15. s23: 항목명, 수치, 설명을 한 덩어리로. 카드는 내용에 맞는 높이 ── */
+html body .slide.cards:not(.top):not(:has(.bar)) .body>.asis{flex:0 0 270px!important}
+html body .slide.cards:not(.top):not(:has(.bar)) .asis .asc{justify-content:center!important;padding:32px!important}
+html body .slide.cards:not(.top):not(:has(.bar)) .asis .asc>.meta{margin:0 0 14px;font-size:calc(22*var(--u))!important}
+html body .slide.cards:not(.top):not(:has(.bar)) .asis .asc>.big{font-size:calc(64*var(--u))!important;margin:0 0 20px!important;white-space:nowrap}
+html body .slide.cards:not(.top):not(:has(.bar)) .asis .asc>.big+p{font-size:var(--fs-body)!important;min-height:calc(2*var(--fs-body)*1.6);text-wrap:balance!important}
+html body .slide.cards:not(.top):not(:has(.bar)) .asis .asc.to{border:1px solid var(--ink)!important}
+html body .slide.cards:not(.top):not(:has(.bar)) .asis .asc.to>.meta{color:var(--lens)!important}
+html body .slide.cards:not(.top):not(:has(.bar)) .body>.src{flex:none;margin:var(--gap) 0 0!important;padding-top:0;border:0}
+
+/* ── 16. s24: 세 카드의 제목, 첫 줄, 출처를 같은 선에 ── */
+html body .slide.cards:not(.top):has(.bar) .asis .asc{padding:var(--card-pad)!important}
+html body .slide.cards:not(.top):has(.bar) .asis .asc>h3+p{min-height:calc(2*var(--fs-body)*var(--lh-body))}
+html body .slide.cards:not(.top):has(.bar) .asc div[style*="absolute"]{align-items:flex-start!important;padding-top:20px}
+html body .slide.cards:not(.top):has(.bar) .asc div[style*="absolute"]>p{opacity:1!important}
+
+html body .slide.cards:not(.top):has(.bar) .asc .src{min-height:calc(2*var(--fs-label)*1.5);text-wrap:balance}
+
+/* ── 17. s25 마무리: 행 글자를 선 사이 가운데에 ── */
+html body .slide.close .si h1{font-size:calc(56*var(--u))!important;margin-bottom:40px}
+html body .slide.close .rows .asc,html body .slide.close .rows .asc.to{border-top:1px solid var(--line)!important;padding:20px 0!important;align-items:center}
+html body .slide.close .rows .asc:first-child{border-top-color:var(--ink)!important}
+html body .slide.close .rows .asc:last-child{border-bottom:1px solid var(--ink)!important}
+html body .slide.close .rows .asc span{color:var(--t3)!important}
+html body .slide.close .rows .asc.to span{color:var(--accent)!important}
+
+/* ── 4차: s2 설명 2줄 높이 고정(수치, 썸네일 윗선 정렬), 마이데이터 썸네일 54% 막대, s21 휴대폰 아래 여백 ── */
+html body .slide.ov .asc>p.desc{min-height:calc(2*var(--fs-body)*1.6)!important}
+html body .slide.cards:has(.big):has(.shots) .cols .shots img[src*="thyroscope"]:only-child{height:224px!important}
+/* s2 썸네일: LUMA 왼쪽 가장자리의 잘린 조각을 밀어냄 */
+
+/* ══ 5차 ══ */
+/* s2 Glandy: 휴대폰 3개가 모두 보이게. 바탕은 이미지의 세로 그라데이션과 같은 색 */
+
+/* s7, s8 캠 화면: 같은 크기, 같은 모서리, 같은 얇은 테두리 */
+html body .slide.cards .shots figure:has(img[src^="cam/c/"]){margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+html body .slide.cards .shots figure img[src^="cam/c/"]{--h:378px;height:var(--h)!important;width:calc(var(--h)*.455)!important;max-width:none!important;max-height:none!important;flex:none;padding:0!important;border:0!important;outline:0!important;background:none!important;object-fit:cover!important;object-position:center top!important;object-view-box:inset(.4%);border-radius:7% / 3.2%!important;box-shadow:0 0 0 1px rgba(20,28,70,.22),0 8px 20px rgba(20,28,70,.10)!important}
+
+/* s7: 카드 상자를 없애고 윗선 3단, 화면을 크게 */
+html body .slide.cards:has(.cols img[src^="cam/c/"]) .body>.cols{gap:32px!important}
+html body .slide.slide.slide.slide.cards:has(.cols img[src^="cam/c/"]) .cols>.asc.asc:not(.to){background:none!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:14px 0 0!important;gap:4px!important}
+html body .slide.cards .cols>.asc:has(img[src^="cam/c/"])>p{min-height:calc(2*var(--fs-body)*1.5);line-height:1.5!important}
+html body .slide.cards .cols>.asc>.shots:has(img[src^="cam/c/"]){margin:auto 0 0!important;gap:14px!important;align-items:flex-start}
+
+/* s8: 결론 상자를 한 줄 높이로 줄여 화면을 키움 */
+html body .slide.cards .body>.shots:has(img[src^="cam/c/"]){justify-content:space-between!important;align-items:center!important;margin:0!important}
+html body .slide.cards .body>.shots figure img[src^="cam/c/"]{--h:386px}
+html body .slide.cards .body:has(>.shots img[src^="cam/c/"])>.asc.to{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;min-height:0!important;padding:18px var(--card-pad)!important;margin:12px 0 0!important}
+html body .slide.cards .body:has(>.shots img[src^="cam/c/"])>.asc.to>*{margin:0!important}
+
+/* s12: 왼쪽 그래프 + 오른쪽 타깃 두 장을 위아래로 */
+html body .slide.cards:has(.bar):has(.list) .body>.asis{display:grid!important;grid-template-columns:450px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)!important;margin:0!important}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:first-child{grid-row:1 / 3}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child){display:grid!important;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;row-gap:8px;align-content:stretch}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child)>h3{grid-area:1 / 1;margin:0!important}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child)>.meta{grid-area:2 / 1;margin:0!important}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child)>.list{grid-area:1 / 2 / 4 / 3;margin:0!important;align-self:start}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child)>.list li{font-size:calc(22*var(--u))!important}
+/* 홈 A: 아래에서 반쯤 잘리는 줄을 화면 바탕색으로 옅게 지움 */
+html body .slide.cards .shots figure:has(img[src$="cam/c/home-a.png"]){position:relative;--fh:378px}
+html body .slide.cards .body>.shots figure:has(img[src$="cam/c/home-a.png"]){--fh:386px}
+html body .slide.cards .shots figure:has(img[src$="cam/c/home-a.png"])::after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--fh) - 34px);width:calc(var(--fh)*.455);height:34px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,rgba(249,251,251,0),#f9fbfb 62%);pointer-events:none}
+
+/* 2쪽 썸네일: 네 장 모두 같은 바탕, 같은 폭의 화면 하나, 위 여백 동일, 아래로 흘림 */
+html body .slide.ov .asc .shot{flex:1 1 0!important;min-height:0;margin:0!important;position:relative;overflow:hidden;border:0;border-radius:14px;background:#eef1f7}
+html body .slide.ov .asc .shot img{position:absolute!important;left:14%!important;top:26px!important;width:72%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill!important;margin:0!important;border:1px solid #d9dde8!important;border-bottom:0!important;border-radius:16px 16px 0 0!important;box-shadow:none!important}
+
+/* 인쇄본: 일부 PDF 뷰어가 캠 화면 그림자를 회색 면으로 칠해서 인쇄할 때만 끈다 */
+@media print{html body .slide.slide.slide figure:has(>img[src^="cam/"]),html body .slide.slide.slide img[src^="cam/"][src]{box-shadow:none!important;filter:none!important} html body .slide.slide.slide img[src^="cam/c/"][src]{border:1px solid #d5d9e4!important}}
+
+/* 12쪽 페르소나 라벨 */
+html body .slide.slide .asc p.persona{align-self:flex-start;width:max-content;margin:0 0 6px!important;padding:2px 10px!important;border-radius:999px;background:#e9edfd;color:#2233dd!important;font-size:12px!important;font-weight:700;line-height:1.6!important;min-height:0!important}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child){grid-template-rows:auto auto auto 1fr!important}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child)>p.persona{grid-area:1 / 1!important;justify-self:start}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child)>h3{grid-area:2 / 1!important}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child)>.meta{grid-area:3 / 1!important}
+html body .slide.cards:has(.bar):has(.list) .asis>.asc:not(:first-child)>.list{grid-area:1 / 2 / 5 / 3!important}
+
+/* 사고대처: 가설과 실험 과정 */
+html body .slide.exp .el{flex:0 0 440px;display:flex;flex-direction:column;min-height:0}
+html body .slide.exp .el h2{margin:0 0 10px!important}
+html body .slide.exp .el .lead{margin:0 0 14px!important;color:var(--ink)!important;font-weight:700;word-break:keep-all}
+html body .slide.exp ul{list-style:none;margin:0;padding:0}
+html body .slide.exp li{border-top:1px solid #d9dde8;padding:9px 0;font-size:var(--fs-body);line-height:1.5;word-break:keep-all}
+html body .slide.exp li b{display:inline-block;width:44px;color:#2233dd}
+html body .slide.exp .el figure{margin:auto 0 0;min-height:0}
+html body .slide.exp .el figure img{display:block;width:100%;height:190px;object-fit:cover;object-position:center 62%;border-radius:12px}
+html body .slide.exp .er{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+html body .slide.exp .er figure{margin:0;padding:14px 18px 10px;background:#eef1f7;border-radius:14px;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+html body .slide.exp .er img{display:block;max-width:100%;min-height:0;flex:1 1 0;object-fit:contain;width:100%}
+html body .slide.exp figcaption{margin:8px 0 0;font-size:12px;color:var(--t3);text-align:center}
+html body .slide.exp li{display:grid;grid-template-columns:44px minmax(0,1fr)}
+html body .slide.cards:has(.bar) .asis.three>.asc>p.src{min-height:3.4em}
+</style><style>/* divider-light.css */
+/* B안(밝은 도입 장): 흰 바탕, 왼쪽 옅은 패널에 제품 화면, 오른쪽에 글. index.html에 적용 */
+html body .slide.dv{background:#fff!important}
+html body .slide.dv .l{margin-left:560px;width:592px;max-width:592px}
+html body .slide.dv .si h1{color:var(--ink)!important}
+html body .slide.dv .lead{color:var(--t2)!important}
+html body .slide.dv .meta{color:var(--accent)!important}
+html body .slide.dv dl.three>div{border-top:1px solid var(--line)!important}
+html body .slide.dv dl.three>div:first-child{border-top-color:var(--ink)!important}
+html body .slide.dv dl.three dt{color:var(--accent)!important}
+html body .slide.dv dl.three dd{color:var(--ink)!important}
+
+/* 패널: 슬라이드 왼쪽을 위아래 끝까지 */
+html body .slide.dv .r,html body .slide.dv .r.duo{left:0!important;right:auto!important;top:0!important;bottom:auto!important;width:552px!important;height:720px!important;min-height:720px!important;border-radius:0!important;background:linear-gradient(160deg,#f6f7fa 0%,#e9ecf7 100%)!important;overflow:hidden!important}
+html body .slide.dv .r.duo{gap:24px}
+html body .slide.dv .r.duo img{height:466px!important;border-radius:22px;filter:drop-shadow(0 14px 24px rgba(20,28,70,.16))}
+html body .slide.dv .r.duo img[src*="thyroscope"]{height:408px!important}
+
+/* LUMA: 휴대폰 히트맵을 패널 가운데에 크게, 나머지는 패널 밖으로 흘림 */
+html body .slide.dv .r:not(.duo) img{inset:auto!important;left:-122px!important;top:-120px!important;width:1592px!important;height:880px!important;max-width:none!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;object-fit:fill!important}
+
+/* 5차: s3, s20만 패널을 680으로 넓힘 */
+html body .slide.dv:not(.pc) .l,html body .slide.dv:has(.gthumb) .l{margin-left:688px;width:464px;max-width:464px}
+html body .slide.dv:not(.pc) .r,html body .slide.dv .r.gthumb{width:680px!important}
+
+/* s3 LUMA: 휴대폰 히트맵과 클릭 표의 이름 열이 함께 보이는 연속 크롭 */
+html body .slide.dv:not(.pc) .r:not(.duo) img{left:-244px!important;top:-76px!important;width:1440px!important;height:796px!important}
+
+/* s20 Glandy: 휴대폰 3개를 온전히. 패널은 이미지의 세로 그라데이션과 같은 색 */
+html body .slide.dv .r.gthumb{position:absolute!important;background:linear-gradient(180deg,#f4f7fe 0,#f4f7fe 97px,#e6eefd 623px,#e6eefd 100%)!important}
+html body .slide.dv .r.gthumb img{position:absolute!important;inset:auto!important;left:-90px!important;top:97px!important;width:860px!important;height:526px!important;max-width:none!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;object-fit:fill!important}
+
+/* 3쪽: PM 덱 업스테이지 간지 방식. 왼쪽 패널 안의 둥근 웹 창을 패널 오른쪽 끝에서 자른다 */
+html body .slide.slide.dv.win .r.r{left:0!important;right:auto!important;top:0!important;width:680px!important;height:720px!important;min-height:720px!important;overflow:hidden!important;background:#eef1f7!important;display:block!important;position:absolute!important}
+html body .slide.slide.dv.win .r.r:not(.duo) img[src]{position:absolute!important;inset:auto!important;left:56px!important;top:92px!important;width:830px!important;height:536px!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:left top!important;padding:0!important;margin:0!important;border:8px solid #fff!important;box-sizing:content-box!important;border-radius:18px!important;box-shadow:0 18px 48px rgba(20,28,70,.18)!important}
+html body .slide.slide.dv.win,html body .slide.slide.dv.win .si{border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
+</style></head><body class="b"><div class="deck">
+<section class="slide cover"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">Product Designer 포트폴리오</span><span class="seclbl">Intro</span><span class="pg">1 / 27</span></div><div class="body"><h1 class="hero"><span class="l1">사용자가 <span class="selbox">멈추는 곳</span>을<svg class="cur" viewBox="0 0 24 28" aria-hidden="true"><path d="M2 2 L22 11 L12.5 14 L8.5 25 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><br><span class="l2">찾아 화면을 고칩니다.</span></h1>
+<p class="lead">공학적 디자이너 김휘연입니다. HCI 연구를 포함해 8년 넘게<br>모빌리티, 금융, 헬스케어 제품을 데이터로 디자인해 왔습니다.</p>
+<div class="asis three"><div class="asc"><h3>See</h3><p>퍼널, 이벤트 데이터, 인터뷰로 사용자가 실제로 멈추는 지점을 확인합니다.</p></div>
+<div class="asc"><h3>Test</h3><p>비교할 안과 가설을 먼저 세우고 데이터와 사용자로 검증합니다.</p></div>
+<div class="asc to"><h3>Build</h3><p>정책과 제약 안에서 화면을 설계해 출시하고, 바뀐 뒤를 다시 확인합니다.</p></div></div></div></div></section>
+<section class="slide ov"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">개요</span><span class="seclbl">Overview</span><span class="pg">2 / 27</span></div><div class="body"><h2>개요</h2><p class="lead">데이터와 조사로 문제를 좁히고, 화면을 바꾼 과정을 보여 드립니다.</p><div class="asis four"><div class="asc"><p class="meta">현대자동차, 2026</p><h3>LUMA</h3><p class="desc">앱 화면 위에서 데이터를 보는 도구와 개선안</p><div class="kpi"><p class="big">약 20일</p><p class="meta">걸리던 데이터 확인이 출발점</p></div><figure class="shot"><img src="ov/luma.png" alt="LUMA 클릭 히트맵 화면"></figure></div><div class="asc"><p class="meta">금융, BNK경남은행, 2022</p><h3>마이데이터</h3><p class="desc">앱 18개 조사를 바탕으로 한 자산관리 화면 개편과 출시</p><div class="kpi"><p class="big">18개 앱</p><p class="meta">비교해 개편하고 2023년 출시</p></div><figure class="shot"><img src="ov/mydata.png" alt="개편한 자산 홈"></figure></div><div class="asc"><p class="meta">타이로스코프, 2021</p><h3>Glandy</h3><p class="desc">퍼널 데이터로 찾은 이탈 지점의 가입 흐름 개선</p><div class="kpi"><p class="big">46.7%</p><p class="meta">28.1%에서 오른 가입 전환율</p></div><figure class="shot"><img src="ov/glandy.png" alt="Glandy 앱 홈 화면"></figure></div><div class="asc"><p class="meta">현대자동차, 부경대, 2025</p><h3>사고대처 UI</h3><p class="desc">대화형과 단계형 안내를 만들어 운전자 25명에게 검증</p><div class="kpi"><p class="big">25명</p><p class="meta">시뮬레이터에서 검증</p></div><figure class="shot"><img src="ov/crash.png" alt="사고대처 UI 단계형 화면"></figure></div></div></div></div></section>
+<section class="slide s1 dv win"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">LUMA</span><span class="seclbl">Overview</span><span class="pg">3 / 27</span></div><div class="body" style="flex-direction:row;gap:36px;align-items:stretch"><div class="l"><p class="meta">현대자동차, 2026</p><h1>클로드 코드를 활용한<br>실시간 앱 사용자 UI 분석 플랫폼<br>‘LUMA’</h1><p class="lead" style="margin:0">LUMA는 사람들이 누른 곳을 앱 화면 위에 바로 그려 줍니다.</p>
+<dl class="three"><div><dt>문제</dt><dd>변경한 화면의 사용 데이터를 확인하는 데 약 20일이 걸렸습니다.</dd></div><div><dt>내 역할</dt><dd>도구를 기획해 만들고 데이터 시각화를 설계했습니다.</dd></div><div><dt>검증</dt><dd>동료 디자이너 7명에게 MVP를 보여 주며 필요를 확인했습니다.</dd></div></dl></div>
+<div class="r"><img src="ov/luma-window.png" alt="LUMA 화면. 차량 제어 화면의 클릭 히트맵 옆에 요소별 클릭 비율 표가 있다"></div></div></div></section>
+<section class="slide s2"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">LUMA</span><span class="seclbl">Problem</span><span class="pg">4 / 27</span></div><div class="body"><h2>문제와 아이디어</h2><p class="lead">변경한 화면의 사용 데이터를 확인하기까지 약 20일이 걸렸습니다.</p>
+<div class="asis three"><div class="asc"><h3>남지 않는 가설</h3><p>화면을 바꿀 때마다 가설이 기록되지 않아 분석이 일회성으로 끝났습니다.</p></div><div class="asc"><h3>따로 조회하는 데이터</h3><p>3개 브랜드와 내수/유럽 6개 데이터를 각각 조회해야 했습니다.</p></div><div class="asc"><h3>합산 약 20일</h3><p>GA 권한, 이벤트 확인, 쿼리 비교에 걸린 시간을 합산한 추정치입니다.</p></div></div>
+<div class="asc to idea"><div class="it"><h3>아이디어: UI와 데이터를 한 화면에서 볼 수 있다면?</h3><ul class="list"><li>가설과 기준값을 적어 GA4 데이터와 수작업으로 대조하다 떠올렸습니다.</li><li>Claude Code로 Figma 화면 위에 클릭 히트맵을 겹쳐 보이는 도구를 만들었습니다.</li><li>동료 디자이너 7명에게 MVP를 보여 주며 필요를 확인했습니다.</li></ul></div><figure class="ie"><img src="img-rovo/elevator.png" alt="엘리베이터의 열림 버튼과 닫힘 버튼. 닫힘 버튼의 표시가 닳아 지워져 있다"><figcaption>닳은 버튼은 사람들이 어디를 많이 눌렀는지 보여 줍니다.</figcaption></figure></div></div></div></section>
+<section class="slide s5"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">LUMA</span><span class="seclbl">Solution</span><span class="pg">5 / 27</span></div><div class="body"><h2>LUMA의 세 가지 기능</h2><p class="lead">비교와 해석에 필요한 기능을 한 화면에 모았습니다.</p>
+<div class="tri3">
+<div class="cs"><figure class="fig"><img src="img/luma-hq/f1h.png" alt="디자인 버전 두 개의 클릭 히트맵을 나란히 비교한 화면"></figure><p class="meta">기능 1</p><h3>디자인 버전별 비교</h3><p class="q2">"그 버튼, 업데이트 하고 진짜 클릭수가 올랐을까?"</p><p class="d">디자인 업데이트 뒤 사용자 반응을 실시간으로 추적합니다.</p></div>
+<div class="cs"><figure class="fig"><img src="img/luma-hq/f2c.png" alt="기간별 클릭 순위 표와 히트맵을 함께 보여 주는 화면"></figure><p class="meta">기능 2</p><h3>기간 비교</h3><p class="q2">"휴가철에는 지도 장소 검색이 더 올라갈까?"</p><p class="d">계절의 영향을 많이 받는 화면의 사용자 행동을 기간별로 추적합니다.</p></div>
+<div class="cs"><figure class="fig"><img src="img/luma-hq/f3z.png" alt="AI 크리틱이 클릭 데이터를 해석한 결과 텍스트"></figure><p class="meta">기능 3</p><h3>AI 크리틱</h3><p class="q2">"디자인 위계와 데이터 간 일치하지 않는 지점은?"</p><p class="d">Gemini 모델을 활용해 화면 개선 포인트를 발굴합니다.</p></div>
+</div></div></div></section>
+<section class="slide rv"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">LUMA, 빌트인 캠</span><span class="seclbl">Finding</span><span class="pg">6 / 27</span></div><div class="body"><div class="sp"><div class="l"><h2>Case study:<br>빌트인 캠 개선</h2><p class="lead" style="margin:0">영상을 보러 온 화면에서 가장 많이 누른 것은 '연결하기'였습니다.</p><ul><li>클릭의 <b>81~84%</b>가 연결하기에 모였습니다.</li><li>영상 재생은 <b>3.6~4.5%</b>에 그쳤습니다.</li><li>영상이 없는 상태에서도 연결하기를 눌렀습니다.</li><li>영상 보기에서는 <b>시점 전환</b>이 가장 많이 눌렸습니다.</li></ul></div><div class="pv"><figure class="fig" style="flex:1;min-height:0"><img src="img/luma-hq/m505c.png" alt="LUMA 화면. 빌트인 캠 저장 영상 화면 위 히트맵과 요소별 클릭 순위"></figure><p class="cap">LUMA에서 본 저장 영상 화면. 3개 브랜드의 비율 범위</p></div></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">LUMA, 빌트인 캠</span><span class="seclbl">Decision</span><span class="pg">7 / 27</span></div><div class="body"><h2>해석과 설계 방향</h2><p class="lead">핵심 필요를 '내 차 주변 상황 확인'으로 읽고, 화면별로 방향을 정했습니다.</p><div class="cols"><div class="asc"><h3>홈</h3><p>연결 입구를 알기 쉽게 하고, 행동 버튼과 영상 목록을 나눴습니다.</p><div class="shots"><figure><img src="cam/c/home-a.png" alt="홈 A안. 라이브 스트리밍과 연결 상태"><figcaption>A안</figcaption></figure><figure><img src="cam/c/home-b.png" alt="홈 B안. 차량 위치와 갤러리"><figcaption>B안</figcaption></figure></div></div><div class="asc"><h3>영상 찾기</h3><p>기간 필터를 자주 눌러, 큰 썸네일과 날짜 달력을 뒀습니다.</p><div class="shots"><figure><img src="cam/c/heat-browse.png" alt="탐색 화면 히트맵"><figcaption>개선 전</figcaption></figure><figure><img src="cam/c/cal-month.png" alt="월 달력 제안"><figcaption>제안</figcaption></figure></div></div><div class="asc"><h3>플레이어</h3><p>세로 화면의 빈 공간에 차량 모양의 시점 전환을 뒀습니다.</p><div class="shots"><figure><img src="cam/c/heat-player.png" alt="플레이어 히트맵"><figcaption>개선 전</figcaption></figure><figure><img src="cam/c/player-ring.png" alt="시점 전환 제안"><figcaption>제안</figcaption></figure></div></div></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">LUMA, 빌트인 캠</span><span class="seclbl">Proposal</span><span class="pg">8 / 27</span></div><div class="body"><h2>개선안</h2><p class="lead">홈 2안과 시점 전환 UI 3안을 제안해 기획 검토를 마쳤습니다.</p><div class="shots"><figure><img src="cam/c/home-a.png" alt="홈 A안"><figcaption>홈 A: 라이브 중심 (1단계)</figcaption></figure><figure><img src="cam/c/home-b.png" alt="홈 B안"><figcaption>홈 B: 지도 중심 (2단계)</figcaption></figure><figure><img src="cam/c/gallery.png" alt="갤러리"><figcaption>유형별 갤러리</figcaption></figure><figure><img src="cam/c/player-ring.png" alt="시점 전환 호 안"><figcaption>시점 전환: 호</figcaption></figure><figure><img src="cam/c/player-pad.png" alt="시점 전환 패드 안"><figcaption>시점 전환: 패드</figcaption></figure></div><div class="asc to"><h3>2027년에 A안을 1단계, B안을 2단계로 진행하기로 했습니다.</h3><p style="margin:0;">A안은 지금 구현할 수 있는 현실안, B안은 지도를 더한 미래안입니다. 개발 검토를 진행하고 있습니다.</p></div></div></div></section>
+<section class="slide rv"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">LUMA, 제어 탭</span><span class="seclbl">Impact</span><span class="pg">9 / 27</span></div><div class="body"><div class="sp"><div class="l"><h2>Case study:<br>앱 개편 분석</h2><p class="lead" style="margin:0">늘어난 항목과 줄어든 항목을 함께 놓고 읽었습니다.</p><ul><li><b>담당</b>은 개편 효과 측정입니다.</li><li>앱 버전별 세션당 클릭률을 개편 전후 약 6주씩 비교하고, 작년 같은 기간으로 계절 효과를 살폈습니다.</li><li>한 단계 더 눌러야 했던 <b>서브제어</b>는 사용이 늘었습니다.</li><li><b>예약 공조와 미디어 리모컨</b>은 줄었습니다. 연말까지 추적합니다.</li></ul></div><div class="pv"><figure class="fig" style="flex:1;min-height:0"><img src="img/luma-hq/m498c.png" alt="LUMA 버전 비교 화면. 제어 탭 개편 전후 히트맵과 요소별 변화"></figure><p class="cap">LUMA의 디자인 버전 비교. 개편 전후를 비교했습니다.</p></div></div></div></div></section>
+<section class="slide s1 dv pc"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Overview</span><span class="pg">10 / 27</span></div><div class="body" style="flex-direction:row;gap:36px;align-items:stretch"><div class="l"><p class="meta">BNK경남은행, 2022.6~10</p><h1>자산관리 흐름 중심의<br>마이데이터 개편</h1><p class="lead" style="margin:0">계좌 목록을 쓸 수 있는 돈, 묶어둔 돈, 빌린 돈으로 다시 묶었습니다.</p><dl class="three"><div><dt>문제</dt><dd>2022년 1월 오픈 뒤 가입자와 일평균 이용자가 줄고 있었습니다.</dd></div><div><dt>내 역할</dt><dd>디자이너 겸 PM으로, 디자이너 1명과 리서치와 설계를 했습니다.</dd></div><div><dt>결과</dt><dd>핵심 화면 네 개를 설계해 외주 개발사에 넘겼고, 2023년 5월 개편 출시됐습니다.</dd></div></dl></div><div class="r duo"><figure class="d1"><img src="work/bnk-mydata-redesign-home-to-be.png" alt="개편한 자산 홈"></figure><figure class="d2"><img src="work/bnk-mydata-redesign-spending-report-to-be.png" alt="개편한 소비 리포트"></figure></div></div></div></section>
+<section class="slide cards top fill"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Research</span><span class="pg">11 / 27</span></div><div class="body"><h2>앱 18개 조사</h2><p class="lead">은행, 핀테크, 카드, 증권 앱이 자산을 어떻게 보여 주는지 비교했습니다.</p><div class="asis four"><div class="asc"><p class="meta">5곳</p><h3>은행</h3><ul class="list"><li>자산 구성 분석과 또래 비교 같은 리포트</li><li>세대별 맞춤 기능과 지출관리 파생 서비스</li></ul></div><div class="asc"><p class="meta">6곳</p><h3>핀테크</h3><ul class="list"><li>넓은 자산 범위, 간결한 기능</li><li>가계부 중심이거나 조회 중심</li></ul></div><div class="asc"><p class="meta">4곳</p><h3>카드</h3><ul class="list"><li>월별 소비 분석과 지출 통계</li><li>소비 관리 행동을 적극적으로 유도</li></ul></div><div class="asc"><p class="meta">3곳</p><h3>증권</h3><ul class="list"><li>투자 자산 분석에 최적화</li><li>투자가 없으면 사실상 단순 조회</li><li>부가 기능이 투자 상품 추천으로 이어짐</li></ul></div></div><div class="asc to"><h3>정리: 공통 기능은 자산 조회와 지출 분석이었고, 차이는 누구의 어떤 상황을 돕는지에 있었습니다.</h3><p style="margin:0;">그래서 기능을 늘어놓기 전에 우리 사용자가 자산을 어떻게 관리하는지부터 정의했습니다.</p></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Research</span><span class="pg">12 / 27</span></div><div class="body"><h2>사용자 조사와 타깃</h2><p class="lead">공개 리포트와 기존 앱의 연령대로 사용자를 그렸습니다.</p><div class="asis three" style="margin-bottom:16px"><div class="asc"><h3>기대하는 기능</h3><p>마이데이터를 쓰려는 사람이 고른 기능입니다.</p><div class="bar"><span>자산 한눈에 조회</span><em>69%</em><i><b style="width:69%"></b></i></div><div class="bar"><span>지출, 자산 관리</span><em>56.7%</em><i><b style="width:56.7%"></b></i></div><div class="bar"><span>포인트, 혜택 열람</span><em>42.1%</em><i><b style="width:42.1%"></b></i></div><p class="src">출처: 보험연구원, 금융 마이데이터 도입 현황과 시사점(2021)</p></div><div class="asc"><p class="meta">32세, 미혼, 디자이너</p><p class="persona">페르소나 1</p><h3>2030, 사업 타깃</h3><ul class="list"><li>시드머니를 모으고 싶음</li><li>고정비 중심의 지출 관리</li><li>직접 투자와 소액 투자에 관심</li></ul></div><div class="asc"><p class="meta">42세, 기혼, 제조업</p><p class="persona">페르소나 2</p><h3>4050, 주 사용자</h3><ul class="list"><li>대출 상환과 투자금 늘리기</li><li>고정비와 자산 현황 파악</li><li>읽기 쉬운 동의문과 시각화 필요</li></ul></div></div><div class="asc to"><h3>방향: 공통 문제인 자산 파악과 지출 관리를 먼저 풀고, 세대 차이는 강조점으로 둔다</h3><p style="margin:0;">세대별 특징은 공개 리포트(세대간 격차분석, 2021)를 바탕으로 세운 가설입니다.</p></div></div></div></section>
+<section class="slide cards top fill"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Policy</span><span class="pg">13 / 27</span></div><div class="body"><h2>자산 연결 흐름</h2><p class="lead">진입부터 홈까지 16개 화면을 놓고, 바꿀 수 있는 곳과 없는 곳을 나눴습니다.</p><div class="asis three"><div class="asc"><p class="meta">정책과 인증</p><h3>그대로 둔 것</h3><ul class="list"><li>법과 정책상 필요한 동의 단계는 순서를 유지</li><li>개인정보 제3자 제공 동의 화면은 손대지 않음</li></ul></div><div class="asc"><p class="meta">화면 수정</p><h3>읽고 고르기 쉽게</h3><ul class="list"><li>빽빽한 동의문의 줄 간격을 넓히고 내려보기 버튼 추가</li><li>고른 기관을 장바구니처럼 담아 확인하고 취소</li><li>진입 전에 얻는 것을 보여 주는 온보딩</li></ul></div><div class="asc"><p class="meta">흐름 정리</p><h3>줄이고 맞추기</h3><ul class="list"><li>불필요한 대기 화면 삭제</li><li>서로 다르던 인증 화면의 모양 통일</li></ul></div></div><div class="asc to"><h3>정리: 단계를 없앨 수 없는 곳은, 지금 무엇에 동의하고 무엇을 골랐는지 보이게 했습니다.</h3><p style="margin:0;">인증 단계는 작은 수정으로 빠르게 제안하고, 연결 뒤 조회 화면은 구조부터 다시 설계했습니다.</p></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Solution</span><span class="pg">14 / 27</span></div><div class="body"><h2>연결 개선 1: 시작과 기관 선택</h2><p class="lead">가입을 묻기 전에 얻는 것을 보여 주고, 고른 기관은 바로 확인하게 했습니다.</p><div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="asc"><h3>온보딩 추가</h3><p>바로 뜨던 회원가입 팝업 앞에 세 장의 미리보기를 뒀습니다.</p><div class="ba" style="grid-template-columns:1fr 2.8fr"><figure><img src="mydata/onboard-asis.png" alt="기존 시작 화면"><figcaption>기존</figcaption></figure><figure><img src="mydata/onboard-tobe.png" alt="제안 시작 화면"><figcaption>제안</figcaption></figure></div></div><div class="asc"><h3>기관 장바구니</h3><p>고른 기관을 담아 확인하고 취소하게 했습니다.</p><div class="ba" style="grid-template-columns:1fr 1fr"><figure><img src="mydata/org-asis.png" alt="기존 기관 선택"><figcaption>기존</figcaption></figure><figure><img src="mydata/org-tobe.png" alt="제안 기관 선택"><figcaption>제안</figcaption></figure></div></div></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Solution</span><span class="pg">15 / 27</span></div><div class="body"><h2>연결 개선 2: 동의와 인증</h2><p class="lead">없앨 수 없는 단계는 읽고 고르기 쉽게 만들었습니다.</p><div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="asc"><h3>동의문 내려보기</h3><p>줄 간격을 넓히고, 누르면 한 화면씩 내려가는 버튼을 뒀습니다.</p><div class="ba" style="grid-template-columns:1fr 1fr"><figure><img src="mydata/consent-asis.png" alt="기존 동의문"><figcaption>기존</figcaption></figure><figure><img src="mydata/consent-tobe.png" alt="제안 동의문"><figcaption>제안</figcaption></figure></div></div><div class="asc"><h3>인증 화면 통일</h3><p>따로 놀던 인증 선택을 동의 화면과 같은 모양으로 맞췄습니다.</p><div class="ba" style="grid-template-columns:1fr 1fr"><figure><img src="mydata/auth-asis.png" alt="기존 인증 화면"><figcaption>기존</figcaption></figure><figure><img src="mydata/auth-tobe.png" alt="제안 인증 화면"><figcaption>제안</figcaption></figure></div></div></div></div></div></section>
+<section class="slide rv"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Policy</span><span class="pg">16 / 27</span></div><div class="body"><div class="sp"><div class="l"><h2>선택 동의와 지출 분석</h2><p class="lead" style="margin:0">적요와 거래메모는 선택 동의 항목이면서, 지출 분석의 재료입니다.</p><ul><li><b>제약</b>: 송금인과 수취인명이 담긴 정보라, 사용자가 거부할 수 있습니다.</li><li><b>고민</b>: 동의를 받으려면 동의해서 무엇을 보게 되는지가 먼저 보여야 했습니다.</li><li><b>설계</b>: 온보딩에서 지출 관리 화면을 먼저 보여 주고, 지출 분석을 보려고 동의하는 흐름을 시나리오로 잡았습니다.</li></ul></div><div class="pv"><div class="ba" style="grid-template-columns:1.6fr 1fr"><figure><img src="mydata/optional-asis.png" alt="기존 선택 동의 화면"><figcaption>기존</figcaption></figure><figure><img src="mydata/now-optional.png" alt="지금 앱 선택 동의 화면"><figcaption>지금 앱</figcaption></figure></div><p class="cap">기존의 작은 예, 아니오 체크는 지금 앱에서 항목별 큰 버튼이 됐습니다.</p></div></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Solution</span><span class="pg">17 / 27</span></div><div class="body"><h2>개편한 화면</h2><p class="lead">개요를 먼저 보여 주고, 세부는 필요할 때 들어가게 했습니다.</p><div class="cols"><div class="asc"><h3>자산 홈</h3><p>계좌 종류가 아니라 지금 쓸 수 있는지로 묶었습니다.</p><div class="ba"><figure><img src="work/bnk-mydata-redesign-home-as-is.png" alt="개편 전 자산 홈"><figcaption>개편 전</figcaption></figure><figure><img src="work/bnk-mydata-redesign-home-to-be.png" alt="개편 후 자산 홈"><figcaption>개편 후</figcaption></figure></div></div><div class="asc"><h3>소비 리포트</h3><p>6개월 추이, 고정비 비율, 상위 지출을 보여 줍니다.</p><div class="ba"><figure><img src="work/bnk-mydata-redesign-spending-report-as-is.png" alt="개편 전 소비 리포트"><figcaption>개편 전</figcaption></figure><figure><img src="work/bnk-mydata-redesign-spending-report-to-be.png" alt="개편 후 소비 리포트"><figcaption>개편 후</figcaption></figure></div></div><div class="asc"><h3>돈 모으기 챌린지</h3><p>초과 지출 알림을 목표 달성 현황으로 바꿨습니다.</p><div class="ba"><figure><img src="work/bnk-mydata-redesign-challenge-as-is.png" alt="개편 전 챌린지"><figcaption>개편 전</figcaption></figure><figure><img src="work/bnk-mydata-redesign-challenge-to-be.png" alt="개편 후 챌린지"><figcaption>개편 후</figcaption></figure></div></div></div></div></div></section>
+<section class="slide rv"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Impact</span><span class="pg">18 / 27</span></div><div class="body"><div class="sp"><div class="l"><h2>2023년 5월 개편 출시</h2><p class="lead" style="margin:0">설계를 넘긴 뒤, BNK경남은행이 마이데이터 화면의 전면 개편을 발표했습니다.</p><ul><li>지난달과 비교해 보여 주는 <b>자산 변화</b></li><li>만기일을 알려 주는 <b>금융 알리미</b></li><li><b>돈 모으기와 돈 아끼기</b> 챌린지</li><li>매달 나가는 <b>고정 소비</b></li></ul></div><div class="pv"><figure class="fig" style="flex:1;min-height:0"><img src="mydata/launch-2023.jpg" alt="BNK경남은행 MY자산 서비스 개편 안내 이미지. 자산, 소비, 챌린지 화면"></figure><p class="cap">이미지: BNK경남은행 제공. 출처: <a href="https://www.fnnews.com/news/202305161552519648">파이낸셜뉴스, 2023.5.16</a></p></div></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">마이데이터</span><span class="seclbl">Today</span><span class="pg">19 / 27</span></div><div class="body"><h2>지금 앱에 남은 설계</h2><p class="lead">설계하고 4년이 지난 2026년 12월에도 앱에서 확인할 수 있습니다.</p><div class="shots"><figure><img src="mydata/now-consent.png" alt="지금 앱의 동의서 화면. 계속보기 버튼"><figcaption>동의문 내려보기</figcaption></figure><figure><img src="mydata/now-auth.png" alt="지금 앱의 본인 확인 화면. 인증서 탭과 동의 목록"><figcaption>인증과 동의를 한 화면에</figcaption></figure><figure><img src="mydata/now-org.png" alt="지금 앱의 금융사 선택 화면. 선택한 기관 수 버튼"><figcaption>고른 기관 수를 버튼에</figcaption></figure><figure><img src="mydata/now-calendar.png" alt="지금 앱의 금융 알리미 달력"><figcaption>일정을 모은 금융 알리미</figcaption></figure></div></div></div></section>
+<section class="slide s1 dv pc"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">Glandy</span><span class="seclbl">Overview</span><span class="pg">20 / 27</span></div><div class="body" style="flex-direction:row;gap:36px;align-items:stretch"><div class="l"><p class="meta">타이로스코프, 2021.6~10</p><h1>갑상선 관리 앱<br>가입 흐름 개선</h1><p class="lead" style="margin:0">광고로 데려온 사람이 가입에서 멈추는 지점을 찾아 고쳤습니다.</p><dl class="three"><div><dt>문제</dt><dd>인스타그램 광고로 설치는 늘었는데, 가입까지 이어지지 않았습니다.</dd></div><div><dt>내 역할</dt><dd>프로덕트 디자이너 겸 PM으로 팀을 이끌었습니다. 디자이너, 마케터, CX, 개발자 2명과 일했습니다.</dd></div><div><dt>결과</dt><dd>다운로드 대비 가입 전환율이 28.1%에서 46.7%로 올랐습니다.</dd></div></dl></div><div class="r gthumb"><img src="work/glandy-thumb.png" alt="Glandy 앱의 홈, 복약 현황, 안정 시 심박수 화면"></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">Glandy</span><span class="seclbl">Data</span><span class="pg">21 / 27</span></div><div class="body"><h2>지표와 이탈 지점</h2><p class="lead">다운로드 대비 가입 전환율을 지표로 정하고, GA로 화면마다 어디서 돌아가는지 봤습니다.</p><div class="cols"><div class="asc"><p class="meta">시작 화면에서 Log In을 누른 뒤</p><p class="big">32.9% 뒤로 돌아감</p><p>계정이 없는데 눈에 띄는 Log In부터 눌렀을까?</p><div class="shots"><figure><img src="work/thyroscope-signup-cta-as-is.png" alt="개편 전 시작 화면"></figure></div></div><div class="asc"><p class="meta">회원가입 화면에 들어온 뒤</p><p class="big">70.6% 다시 뒤로 돌아감</p><p>원하는 소셜 로그인 수단이 없었을까?</p><div class="shots"><figure><img src="work/thyroscope-signup-social-as-is.png" alt="개편 전 가입 방법 화면"></figure></div></div><div class="asc"><p class="meta">약관 동의 화면</p><p class="big">35.8% 이탈</p><p>체크한 뒤 Next를 눌러야 하는 걸 놓쳤을까?</p><div class="shots"><figure><img src="work/thyroscope-signup-terms-as-is.png" alt="개편 전 약관 동의 화면"></figure></div></div></div><div class="asc to"><h3>회원이 되지 않으면 서비스를 써 볼 수 없어, 여기서 나가면 광고비도 함께 사라졌습니다.</h3><p style="margin:0;">지표를 먼저 정하고, 이탈이 보인 세 지점마다 이유를 가설로 적었습니다.</p></div></div></div></section>
+<section class="slide cards top"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">Glandy</span><span class="seclbl">Decision</span><span class="pg">22 / 27</span></div><div class="body"><h2>가설과 반영한 변경</h2><p class="lead">세 가설에 화면 하나씩을 대응시켰습니다.</p><div class="cols"><div class="asc"><h3>Sign Up을 먼저</h3><p>처음 온 사람의 버튼을 강조하고 Log In은 보조로 내렸습니다.</p><div class="ba"><figure><img src="work/thyroscope-signup-cta-as-is.png" alt="개편 전 시작 화면"><figcaption>개편 전</figcaption></figure><figure><img src="work/thyroscope-signup-cta-to-be.png" alt="개편 후 시작 화면"><figcaption>개편 후</figcaption></figure></div></div><div class="asc"><h3>익숙한 계정 추가</h3><p>40~50대에게 익숙한 네이버와 카카오 로그인을 더했습니다.</p><div class="ba"><figure><img src="work/thyroscope-signup-social-as-is.png" alt="개편 전 가입 방법 화면"><figcaption>개편 전</figcaption></figure><figure><img src="work/thyroscope-signup-social-to-be.png" alt="개편 후 가입 방법 화면"><figcaption>개편 후</figcaption></figure></div></div><div class="asc"><h3>동의와 진행을 하나로</h3><p>체크와 Next를 'Agree &amp; Continue' 버튼 하나로 합쳤습니다.</p><div class="ba"><figure><img src="work/thyroscope-signup-terms-as-is.png" alt="개편 전 약관 동의 화면"><figcaption>개편 전</figcaption></figure><figure><img src="work/thyroscope-signup-terms-to-be.png" alt="개편 후 약관 동의 화면"><figcaption>개편 후</figcaption></figure></div></div></div></div></div></section>
+<section class="slide cards"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">Glandy</span><span class="seclbl">Impact</span><span class="pg">23 / 27</span></div><div class="body"><h2>결과와 광고비 환산</h2><p class="lead">약 2주 뒤 전환율이 18.6%p 올랐습니다.</p><div class="asis three"><div class="asc"><p class="meta">다운로드 대비 가입 전환율</p><p class="big">28.1% → 46.7%</p><p>+18.6%p. 광고는 변경 전후에 모두 집행했습니다.</p></div><div class="asc"><p class="meta">같은 광고비로 얻는 회원(환산)</p><p class="big">약 66% 증가</p><p>설치 100건당 회원이 약 28명에서 47명이 되는 셈입니다.</p></div><div class="asc to"><p class="meta">회원 1명당 광고비(환산)</p><p class="big">약 40% 감소</p><p>가입하지 않는 설치에 쓰이는 비중이 71.9%에서 53.3%로 낮아집니다.</p></div></div><p class="src">환산값은 설치당 광고비가 전후에 같다고 보고 계산했습니다. 세 가지 변경은 함께 반영했습니다.</p></div></div></section>
+<section class="slide s1 dv pc"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">사고대처 UI</span><span class="seclbl">Overview</span><span class="pg">24 / 27</span></div><div class="body" style="flex-direction:row;gap:36px;align-items:stretch"><div class="l"><p class="meta">현대자동차, 부경대, 2025</p><h1>사고 직후 안내 방식 비교 연구</h1><p class="lead" style="margin:0">단계 안내와 대화형 안내를 운전 시뮬레이터에서 시험했습니다.</p>
+<dl class="three"><div><dt>문제</dt><dd>대화형과 단계형 중 무엇이 나은지 팀 의견이 갈렸고, 충돌 직후를 다룬 연구는 거의 없었습니다.</dd></div><div><dt>내 역할</dt><dd>실험 설계, 프로토타입 제작, 데이터 분석을 맡았고, 논문의 제2저자로 참여했습니다.</dd></div><div><dt>결과</dt><dd>선호가 운전 경력과 사고 경험에 따라 갈려, 운전자에 맞춘 안내를 제안했습니다.</dd></div></dl></div>
+<div class="r duo"><figure class="d1"><img src="img-pc/chat2.png" alt="대화형 화면. AI가 사고 요약을 보여 주고 구급차 호출 여부를 묻는다"></figure><figure class="d2"><img src="img-pc/phone1.png" alt="단계형 화면. 사고 감지와 신고 대상 기관 선택"></figure></div></div></div></section>
+<section class="slide exp"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">사고대처 UI</span><span class="seclbl">Process</span><span class="pg">25 / 27</span></div><div class="body" style="flex-direction:row;gap:36px;align-items:stretch"><div class="el"><h2>가설과 실험 과정</h2><p class="lead">가설: 사고 직후 필요한 안내와 선호는 운전 경력에 따라 다를 것이다.</p><ul><li><b>출발</b> 사고를 겪은 운전자 프리 인터뷰로 가설을 세웠습니다.</li><li><b>비교</b> 단계형과 대화형 안내를 차량 화면과 휴대폰용으로 만들었습니다.</li><li><b>실험</b> 25명이 기본 화면을 먼저 쓴 뒤 두 방식 중 하나에 무작위로 배정됐습니다.</li><li><b>측정</b> 선호 설문, NASA-TLX, 인터뷰를 경력과 사고 경험으로 나눠 분석했습니다.</li></ul><figure><img src="img-pc/exp-env2.png" alt="주행 시뮬레이터와 태블릿을 놓은 실험 환경"><figcaption>주행 시뮬레이터 실험 환경</figcaption></figure></div><div class="er"><figure><img src="work/crash-wizard.png" alt="단계형 안내 화면 네 장"><figcaption>단계형: 정해진 순서를 따라가는 안내</figcaption></figure><figure><img src="work/crash-chat.png" alt="대화형 안내 화면 네 장"><figcaption>대화형: 묻고 답하며 진행하는 안내</figcaption></figure></div></div></div></section>
+<section class="slide cards"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">사고대처 UI</span><span class="seclbl">Impact</span><span class="pg">26 / 27</span></div><div class="body"><h2>실험 결과</h2><p class="lead">안내 방식과 기기의 선호가 모두 운전 경력에 따라 갈렸습니다.</p>
+<div class="asis three" style="margin-bottom:16px"><div class="asc"><h3>선호는 경력으로 갈렸습니다</h3><p>선호를 밝힌 22명 기준입니다.</p>
+<div class="bar"><span>경력 1년 미만 8명: 단계형 7명</span><em>87.5%</em><i><b style="width:87.5%"></b></i></div>
+<div class="bar"><span>경력 1년 이상 14명: 대화형 10명</span><em>71.4%</em><i><b style="width:71.4%"></b></i></div><p class="src">출처: 시뮬레이터 실험 뒤 설문, 선호를 밝힌 22명(Cramér’s V = 0.47)</p></div>
+<div class="asc"><h3>부담의 종류가 달랐습니다</h3><p>전체 인지 부하 점수는 두 화면이 같았고, 정신적 요구만 달랐습니다.</p>
+<div class="bar"><span>정신적 요구: 단계형</span><em>39.75</em><i><b style="width:79.5%"></b></i></div>
+<div class="bar"><span>정신적 요구: 대화형</span><em>24.62</em><i><b style="width:49.2%"></b></i></div><p class="src">출처: NASA-TLX 정신적 요구 항목, 점수가 높을수록 부담이 큼</p></div>
+<div class="asc"><h3>기기도 경력으로 갈렸습니다</h3><p>참여자 25명 기준입니다.</p>
+<div class="bar"><span>경력 1년 이상 15명: 휴대폰 14명</span><em>93.3%</em><i><b style="width:93.3%"></b></i></div>
+<div class="bar"><span>경력 1년 미만 10명: 차량 화면 8명</span><em>80%</em><i><b style="width:80%"></b></i></div><p class="src">출처: 시뮬레이터 실험 뒤 설문, 25명(Cramér’s V = 0.66)</p></div></div>
+<div class="asc to"><h3>제안: 경력과 사고 경험에 따라 UI를 달리 제공하기</h3><p style="margin:0;">현대자동차와 부경대의 연구이며 AutomotiveUI 2025에 발표했습니다.</p></div></div></div></section>
+<section class="slide close"><div class="si"><div class="sbar"><span class="name">Hwiyeon Kate Kim</span><span class="sub">Product Designer 포트폴리오</span><span class="seclbl">Next</span><span class="pg">27 / 27</span></div><div class="body"><h1>데이터로 문제를 읽고 AI로 빠르게 만들어,<br>더 쉬운 투자 경험을 설계하고 싶습니다</h1><div class="rows"><div class="asc"><b>무엇을 눌렀는지 보고, 왜 눌렀는지까지 확인하기</b><span>LUMA</span></div><div class="asc to"><b>자산을 사용자가 할 수 있는 일로 나눠 보여 주기</b><span>마이데이터</span></div><div class="asc"><b>가입과 동의에서 멈추지 않게 하기</b><span>Glandy</span></div><div class="asc"><b>급한 순간에 맞는 안내 방식 고르기</b><span>사고대처 UI</span></div></div></div></div></section>
+</div><style>
+html.vw,html.vw body{height:100%;overflow:hidden;background:#d9dde8}
+.vw .deck{position:fixed;inset:0;display:block;padding:0;gap:0}
+.vw .slide{position:absolute;left:50%;top:50%;display:none;transform-origin:center center}
+.vw .slide.on{display:block}
+.vw .vwn{position:fixed;right:16px;bottom:12px;font:600 13px system-ui;color:#5b6270;z-index:9}
+@media print{html.vw,html.vw body{overflow:visible;height:auto}.vw .deck{position:static}.vw .slide{display:block!important;position:relative;left:0;top:0;transform:none!important;break-after:page}.vw .vwn{display:none}@page{size:1920px 1080px;margin:0}}
+</style>
+<script>
+(function(){if(/flat/.test(location.search))return;
+var h=document.documentElement;h.classList.add('vw');
+var S=[].slice.call(document.querySelectorAll('.slide')),i=0,n=document.createElement('div');n.className='vwn';document.body.appendChild(n);
+function show(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,j){s.classList.toggle('on',j==i)});n.textContent='\u2190 \u2192 '+(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}fit()}
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);S[i].style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);
+addEventListener('keydown',function(e){var k=e.key;if(k=='ArrowRight'||k=='ArrowDown'||k==' '||k=='PageDown')show(i+1);else if(k=='ArrowLeft'||k=='ArrowUp'||k=='PageUp')show(i-1);else if(k=='Home')show(0);else if(k=='End')show(S.length-1);else return;e.preventDefault()});
+addEventListener('click',function(e){if(e.target.closest('a,button'))return;show(e.clientX>innerWidth/2?i+1:i-1)});
+show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script>
+
+</body></html>
