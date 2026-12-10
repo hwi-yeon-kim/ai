@@ -17,8 +17,8 @@
     }
 })();
 
-// Light/dark toggle. Follows the system setting until the visitor picks a theme,
-// then remembers that choice. Loaded synchronously in <head> so the saved theme is
+// Light/dark toggle. Light is the default until the visitor picks a theme,
+// then that choice is remembered. Loaded synchronously in <head> so the saved theme is
 // applied before first paint; the button itself is added once the DOM is ready.
 (function () {
     var KEY = 'theme';
@@ -47,7 +47,7 @@
     }
 
     function current() {
-        return root.dataset.theme || (media.matches ? 'dark' : 'light');
+        return root.dataset.theme || 'light';
     }
 
     function apply(theme) {
@@ -61,6 +61,15 @@
     var saved = stored();
     if (saved) {
         root.dataset.theme = saved;
+    }
+    // Light is the default: the system setting is not followed. Browser UI colour matches until a theme is picked.
+    if (!saved) {
+        document.addEventListener('DOMContentLoaded', function () {
+            var metas = document.querySelectorAll('meta[name="theme-color"]');
+            for (var i = 0; i < metas.length; i++) {
+                metas[i].setAttribute('content', THEME_COLOR.light);
+            }
+        });
     }
 
     document.addEventListener('DOMContentLoaded', function () {

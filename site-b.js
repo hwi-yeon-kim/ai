@@ -258,6 +258,94 @@ site.inits.push(function () {
   });
 });
 
+/* Phone menu (<=640px): the header keeps the name and a button; the links open as a sheet that also holds the language
+   switch and the theme toggle. Built per page (the header is replaced on an EN/KO swap) and torn down on abort or when the
+   window grows past 640px, so wider screens never get a changed DOM. */
+site.inits.push(function (signal) {
+  var mq = matchMedia('(max-width:640px)'), root = document.documentElement;
+  var btn, panel, scrim, links, ctrl = [], moved = [], isOpen = false;
+  var ko = root.lang === 'ko', label = ko ? '메뉴' : 'Menu';
+
+  function setOpen(open, back) {
+    isOpen = open;
+    var top = document.querySelector('.top').getBoundingClientRect().bottom;
+    panel.style.setProperty('--mt', Math.max(0, top) + 'px');
+    scrim.style.setProperty('--mt', Math.max(0, top) + 'px');
+    btn.setAttribute('aria-expanded', open);
+    panel.classList.toggle('open', open);
+    scrim.classList.toggle('open', open);
+    ['main', '.fab', '.skip'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }
+    });
+    if (open) links[0].focus({ preventScroll: true });
+    else if (back) btn.focus({ preventScroll: true });
+  }
+  function place() {
+    var tg = document.querySelector('.theme-toggle');
+    [document.querySelector('.langsw'), tg].forEach(function (el) {
+      if (el && el.parentNode !== panel) { moved.push(el); panel.appendChild(el); }
+    });
+    if (!tg && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place, { once: true, signal: signal });
+  }
+  function build() {
+    var nav = document.querySelector('.top nav');
+    if (!nav || panel) return;
+    links = [].filter.call(nav.querySelectorAll('a'), function (a) { return !a.classList.contains('name'); });
+    if (!links.length) return;
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'menu-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'site-menu');
+    btn.setAttribute('aria-label', label);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 9h14"/><path d="M5 15h14"/></svg>';
+    nav.appendChild(btn);
+    panel = document.createElement('nav');
+    panel.id = 'site-menu';
+    panel.className = 'menu';
+    panel.setAttribute('aria-label', label);
+    links.forEach(function (a) {
+      var c = a.cloneNode(true);
+      c.removeAttribute('class');
+      panel.appendChild(c);
+    });
+    links = [].slice.call(panel.querySelectorAll('a'));
+    scrim = document.createElement('div');
+    scrim.className = 'menu-scrim';
+    scrim.addEventListener('click', function () { setOpen(false, true); });
+    document.querySelector('header.top').after(panel, scrim);
+    place();
+    root.classList.add('menu-ready');
+    btn.addEventListener('click', function () { setOpen(!isOpen); });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a') && !e.target.closest('.langsw')) setOpen(false);
+    });
+    panel.addEventListener('keydown', function (e) {
+      var f = panel.querySelectorAll('a,button'), last = f[f.length - 1];
+      if (e.key === 'Tab' && !e.shiftKey && e.target === last) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) setOpen(false, true);
+    }, { signal: signal });
+  }
+  function teardown() {
+    if (!panel) return;
+    if (isOpen) setOpen(false);
+    moved.forEach(function (el) { document.body.appendChild(el); });
+    moved = [];
+    panel.remove();
+    scrim.remove();
+    btn.remove();
+    panel = scrim = btn = null;
+    root.classList.remove('menu-ready');
+  }
+  function sync() { if (mq.matches) build(); else teardown(); }
+  mq.addEventListener('change', sync, { signal: signal });
+  signal.addEventListener('abort', teardown);
+  sync();
+});
+
 
 /* EN/KO switch. The pair of pages stays the no-JS path (plain links in the .langsw nav). With JS, the paired page is
    fetched and its header, main and evidence button replace the current ones, and the address bar is rewritten to the paired page (history.replaceState).
